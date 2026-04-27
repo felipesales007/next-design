@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* ── Font utilities (Tailwind v4) ── */
+@theme {
+  --font-display: var(--font-display, "Georgia", serif);
+  --font-sans: var(--font-sans, system-ui, sans-serif);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: #b8cfe0;
+  color: #1a2332;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── Glassmorphism ── */
+.glass {
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+.glass-strong {
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.55);
+}
+.glass-dark {
+  background: rgba(16,24,48,0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* ── Mobile: safe area ── */
+@supports (padding: max(0px)) {
+  .safe-bottom { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  .safe-top    { padding-top:    max(16px, env(safe-area-inset-top)); }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.22); border-radius: 2px; }
+
+/* ── Selection ── */
+::selection { background: rgba(37,99,235,0.16); color: #1a2332; }
+
+/* ── Responsive image fill ── */
+img { max-width: 100%; display: block; }
